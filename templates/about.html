@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us - LegalGuru AI Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <!-- FontAwesome for icons -->
+  <script src="https://kit.fontawesome.com/72a581388e.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">⚖️ LegalGuru AI Assistant</div>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('chat') }}">Chatbot</a></li>
+        <li><a href="{{ url_for('feedback') }}">Feedback</a></li>
+        <li><a href="{{ url_for('about') }}">About Us</a></li>
+        {% if session.get('user') %}
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+  <main class="about-container" style="text-align:center;">
+    <h1 style="font-size:3rem; font-weight:700; margin-bottom:0.5rem; color:#f4c430;">
+      ⚖️ Innovative Legal Solutions by LegalGuru ⚖️
+    </h1>
+    <p style="font-size:1.5rem; max-width:700px; margin:0 auto 2rem; color:#eee;">
+      🧑‍⚖️ Empowering everyone with instant AI-driven legal advice<br>
+      and clear, simple solutions for complex problems. 🚀
+    </p>
+    <div class="features-horizontal">
+      <div class="card cube-feature" data-tooltip="Upload PDFs, DOCX or images for instant legal insights!">
+        <div class="cube-front">
+          <i class="fa-solid fa-file-pdf fa-3x"></i>
+          <span style="font-size:32px">📄</span>
+          <h3>Document Analysis</h3>
+        </div>
+        <div class="cube-back">
+          <p>Upload and analyze legal documents with smart AI insights and summaries.</p>
+          <span style="font-size:26px; color:#f4c430;">✔️🚀</span>
+        </div>
+      </div>
+      <div class="card cube-feature" data-tooltip="AI predicts outcomes based on case history and law!">
+        <div class="cube-front">
+          <i class="fa-solid fa-brain fa-3x"></i>
+          <span style="font-size:32px">🧠</span>
+          <h3>Case Prediction</h3>
+        </div>
+        <div class="cube-back">
+          <p>Intelligent predictions of case outcomes using comprehensive data.</p>
+          <span style="font-size:26px; color:#f4c430;">💡📊</span>
+        </div>
+      </div>
+      <div class="card cube-feature" data-tooltip="Your data is encrypted and fully protected!">
+        <div class="cube-front">
+          <i class="fa-solid fa-shield-halved fa-3x"></i>
+          <span style="font-size:32px">🛡️</span>
+          <h3>Secure & Confidential</h3>
+        </div>
+        <div class="cube-back">
+          <p>All documents processed with the highest security standards.</p>
+          <span style="font-size:26px; color:#f4c430;">🔒🕵️</span>
+        </div>
+      </div>
+      <div class="card cube-feature" data-tooltip="Fast, accurate results powered by AI!">
+        <div class="cube-front">
+          <i class="fa-solid fa-stopwatch fa-3x"></i>
+          <span style="font-size:32px">⏱️</span>
+          <h3>Instant Results</h3>
+        </div>
+        <div class="cube-back">
+          <p>Receive detailed analysis and predictions in seconds.</p>
+          <span style="font-size:26px; color:#f4c430;">⚡🔥</span>
+        </div>
+      </div>
+    </div>
+    <div class="btn-center">
+      <a href="{{ url_for('analysis') }}" class="btn">Try Us &rarr;</a>
+    </div>
+  </main>
+  <script>
+    document.querySelectorAll('.cube-feature').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.classList.add('flipped');
+        const tooltip = document.createElement('div');
+        tooltip.className = 'feature-tooltip';
+        tooltip.innerText = card.getAttribute('data-tooltip');
+        card.appendChild(tooltip);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('flipped');
+        const tip = card.querySelector('.feature-tooltip');
+        if (tip) card.removeChild(tip);
+      });
+    });
+  </script>
+</body>
+</html>

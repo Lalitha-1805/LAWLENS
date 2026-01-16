@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Analysis - LegalGuru AI Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    .analysis-container {
+      max-width: 900px;
+      margin: 4rem auto;
+      padding: 3rem 2rem;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 30px;
+      color: #1c212d;
+      text-align: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      box-shadow: 0 8px 40px rgba(20, 34, 68, 0.15);
+    }
+    .analysis-container h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+    .analysis-container p {
+      font-size: 1.25rem;
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #3a3a45;
+    }
+    .analysis-container ul {
+      list-style: none;
+      padding: 0;
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      text-align: left;
+      color: #3f444f;
+    }
+    .analysis-container ul li {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-left: 2.5em;
+      line-height: 1.4;
+    }
+    .analysis-container ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 1.5em;
+      color: #52a852;
+      font-weight: 900;
+    }
+    .analysis-container a.btn {
+      background: linear-gradient(90deg, #fedf2e 0%, #ffdc44 100%);
+      color: #1c212d;
+      font-weight: 700;
+      padding: 16px 60px;
+      border-radius: 35px;
+      font-size: 1.3rem;
+      box-shadow: 0 20px 40px rgba(253, 223, 16, 0.7);
+      display: inline-block;
+      text-decoration: none;
+      transition: all 0.3s ease-in-out;
+      margin: 0 auto;
+    }
+    .analysis-container a.btn:hover {
+      background: linear-gradient(90deg, #fdd432 0%, #fedf2e 100%);
+      box-shadow: 0 25px 45px rgba(253, 214, 0, 0.86);
+      transform: scale(1.05);
+    }
+    @media (max-width: 768px) {
+      .analysis-container {
+        padding: 2rem 1rem;
+      }
+      .analysis-container ul {
+        max-width: 100%;
+      }
+      .analysis-container a.btn {
+        padding: 14px 40px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">⚖️ LegalGuru AI Assistant</div>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('chat') }}">Chatbot</a></li>
+        <li><a href="{{ url_for('feedback') }}">Feedback</a></li>
+        <li><a href="{{ url_for('about') }}">About Us</a></li>
+        {% if session.get('user') %}
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+  <main class="analysis-container">
+    <h1>Why Choose LegalGuru AI Assistant?</h1>
+    <p>
+      Join thousands of legal professionals and everyday users who trust LegalGuru to deliver smart, trustworthy, and instant legal insights.
+    </p>
+    <ul>
+      <li>Reduce document review time by 80%</li>
+      <li>Improve case strategy with AI-driven insights</li>
+      <li>Access expert legal support 24/7</li>
+      <li>Secure handling of confidential documents</li>
+    </ul>
+    <a href="{{ url_for('login') }}" class="btn">Start Your Analysis &rarr;</a>
+  </main>
+</body>
+</html>

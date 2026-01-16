@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Legal Assistant - LegalGuru</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">⚖️ LegalGuru AI Legal Assistant</div>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('chat') }}">Chatbot</a></li>
+        <li><a href="{{ url_for('feedback') }}">Feedback</a></li>
+        <li><a href="{{ url_for('about') }}">About Us</a></li>
+        {% if session.get('user') %}
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+  <main class="hero">
+    <div class="hero-content">
+      <div class="hero-icon">⚖️</div>
+      <h1>Welcome to LegalGuru</h1>
+      <p>Your AI Legal Assistant to get instant solutions for all legal problems.</p>
+      <p>Legal advice made simple and accessible for every common man.</p>
+      <a href="{{ url_for('about') }}" class="btn">Get Started &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

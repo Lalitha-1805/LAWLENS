@@ -1,0 +1,344 @@
+/* Reset and base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #0d1b3d;
+  color: white;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+/* Header/Nav */
+header {
+  background-color: #0d1b3d;
+  padding: 20px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav .logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #f4c430;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.8rem;
+}
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+nav ul li a:hover,
+nav ul li a:focus {
+  background: linear-gradient(90deg, #f4c430cc, #ffd700cc);
+  color: #0d1b3d;
+  box-shadow: 0 0 8px #f4c430cc;
+}
+/* Buttons */
+.btn {
+  background: linear-gradient(90deg, #f4c430, #ffd700);
+  border: none;
+  color: #0d1b3d;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(236, 190, 37, 0.6);
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+.btn:hover,
+.btn:focus {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(236, 190, 37, 0.9);
+}
+/* Glassmorphism Cards */
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 30px rgba(20, 40, 120, 0.3);
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  padding: 1.5em 2em;
+  margin: 1.5em 0;
+  transition: transform 0.3s ease;
+}
+.card:hover,
+.card:focus {
+  transform: scale(1.05) translateY(-8px);
+  box-shadow: 0 16px 50px rgba(20, 40, 120, 0.5);
+}
+/* Hero section (index.html) */
+.hero {
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+.hero-content {
+  max-width: 600px;
+}
+.hero-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  color: #f4c430;
+}
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 0.7rem;
+}
+.hero p {
+  color: #eee;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+/* Forms (login, signup, feedback) */
+.login-container,
+.feedback-container {
+  max-width: 420px;
+  background: rgba(20, 30, 60, 0.9);
+  padding: 2.5rem 2rem;
+  margin: 5rem auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.5);
+}
+.login-container h1,
+.feedback-container h1 {
+  font-weight: 700;
+  margin-bottom: 1.8rem;
+  color: #f4c430;
+  text-align: center;
+}
+input[type="text"],
+input[type="password"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 1.2rem;
+  border-radius: 12px;
+  border: none;
+  font-size: 1.1rem;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.4);
+  transition: box-shadow 0.3s ease;
+}
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: inset 0 0 12px #f4c430;
+}
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.error-msg {
+  background: #ff6b6b;
+  padding: 10px;
+  border-radius: 12px;
+  color: #fff;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+/* Success messages */
+.success-msg {
+  background-color: #4caf50;
+  padding: 10px;
+  border-radius: 12px;
+  color: white;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+/* Chat */
+.chat-window {
+  width: 100vw;
+  max-width: 100vw;
+  margin: 2rem 0 0 0;
+  background: #87ceeb; /* sky blue background */
+  padding: 0;
+  border-radius: 0;
+  min-height: 420px;
+  overflow-y: auto;
+  color: #0b1e4a; /* very dark blue default text */
+  font-weight: 600;
+  font-family: 'Times New Roman', serif;
+}
+.message {
+  margin: 0;
+  padding: 20px 30px;
+  width: 100%;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  font-size: 1.15rem;
+  word-wrap: break-word;
+  border-bottom: 1px solid rgba(0,0,139,0.1);
+  white-space: pre-wrap;
+  text-align: left;
+  color: #0b1e4a; /* very dark blue text */
+  font-family: 'Times New Roman', serif;
+}
+.user-msg {
+  background: linear-gradient(90deg, #d9e8fc, #a4c2f4 70%);
+  color: #031634; /* darker blue for user messages */
+  text-align: right;
+  border-radius: 0 0 0 20px;
+  font-family: 'Times New Roman', serif;
+}
+.assistant-msg {
+  background: linear-gradient(90deg, #e8f0fc 80%, #a4c2f4 100%);
+  color: #0b1e4a; /* very dark blue */
+  border-radius: 0 0 20px 0;
+  text-align: left;
+  font-family: 'Times New Roman', serif;
+}
+#chat-form {
+  max-width: 700px;
+  margin: 1rem auto 4rem;
+  display: flex;
+  gap: 0.75rem;
+  padding: 0 10px;
+}
+#chat-input {
+  flex-grow: 1;
+  padding: 14px 18px;
+  border-radius: 28px;
+  border: none;
+  font-size: 1.15rem;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.3);
+  transition: box-shadow 0.3s ease;
+}
+#chat-input:focus {
+  outline: none;
+  box-shadow: inset 0 0 12px #f4c430;
+}
+#chat-form button {
+  background: linear-gradient(90deg, #f4c430, #ffd700);
+  border: none;
+  border-radius: 28px;
+  width: 60px;
+  font-weight: 700;
+  color: #0d1b3d;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+#chat-form button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(255,215,0, 0.8);
+}
+/* Loader (spinner) */
+.loader {
+  border: 5px solid rgba(255,255,255,0.2);
+  border-top: 5px solid #f4c430;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  animation: spin 1s linear infinite;
+  margin: 1rem auto;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+/* Responsive adjusts */
+@media (max-width: 768px) {
+  nav ul {
+    gap: 1rem;
+  }
+  nav ul li a {
+    font-size: 0.95rem;
+  }
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  .chat-window {
+    height: 350px;
+  }
+  #chat-form button {
+    width: 50px;
+  }
+}
+/* Review page styles */
+.review-container {
+  max-width: 900px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  color: #0d1b3d;
+}
+.review-list {
+  list-style: none;
+  padding: 0;
+}
+.review-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 4px 12px rgba(20, 40, 120, 0.2);
+}
+.review-card h3 {
+  margin-bottom: 0.3rem;
+  color: #f4c430;
+}
+.review-card p {
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+}
+.review-card small {
+  color: #666;
+  font-style: italic;
+}
+.features-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 350px;
+  margin: 2rem auto;
+}
+/* ... cube-feature styles and tooltip from previous messages ... */
+.features-horizontal {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+.features-horizontal .card {
+  width: 270px;
+}
+@media (max-width: 768px) {
+  .features-horizontal {
+    flex-direction: column;
+    max-width: 350px;
+    margin: 2rem auto;
+  }
+}
+.btn-center {
+  text-align: center;
+  margin-top: 2rem;
+}

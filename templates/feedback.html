@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feedback - AI Legal Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">⚖️ AI Legal Assistant</div>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('chat') }}">Chatbot</a></li>
+        <li><a href="{{ url_for('feedback') }}">Feedback</a></li>
+        <li><a href="{{ url_for('review') }}">Reviews</a></li>
+        <li><a href="{{ url_for('about') }}">About Us</a></li>
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="feedback-container">
+    <h1>Feedback Form</h1>
+    {% if success %}
+    <p class="success-msg">{{ success }}</p>
+    {% endif %}
+    <form method="POST" action="{{ url_for('feedback') }}">
+      <label for="fullname">Full Name *</label>
+      <input id="fullname" name="fullname" type="text" required>
+
+      <label for="email">Email Address *</label>
+      <input id="email" name="email" type="email" required>
+
+      <label for="rating">Overall Rating *</label>
+      <select id="rating" name="rating" required>
+        <option value="">Select rating</option>
+        <option value="5">★★★★★</option>
+        <option value="4">★★★★</option>
+        <option value="3">★★★</option>
+        <option value="2">★★</option>
+        <option value="1">★</option>
+      </select>
+
+      <label for="category">Feedback Category</label>
+      <select id="category" name="category">
+        <option value="">Select a category (optional)</option>
+        <option value="UI">User Interface</option>
+        <option value="Functionality">Functionality</option>
+        <option value="Performance">Performance</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="feedback">Your Feedback *</label>
+      <textarea id="feedback" name="feedback" rows="5" required placeholder="Please share your thoughts, suggestions, or issues..."></textarea>
+
+      <button class="btn" type="submit">Submit Feedback</button>
+    </form>
+  </main>
+</body>
+</html>

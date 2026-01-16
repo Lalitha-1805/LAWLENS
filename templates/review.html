@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Reviews - AI Legal Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">⚖️ AI Legal Assistant</div>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('chat') }}">Chatbot</a></li>
+        <li><a href="{{ url_for('feedback') }}">Feedback</a></li>
+        <li><a href="{{ url_for('review') }}">Reviews</a></li>
+        <li><a href="{{ url_for('about') }}">About Us</a></li>
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="review-container">
+    <h1>User Reviews & Ratings</h1>
+    {% if feedback_list %}
+      <ul class="review-list">
+        {% for fb in feedback_list %}
+          <li class="review-card">
+            <h3>{{ fb.fullname }} ({{ fb.rating }}★)</h3>
+            <p><strong>Category:</strong> {{ fb.category or 'General' }}</p>
+            <p>{{ fb.message }}</p>
+            <small>By: {{ fb.user }} ({{ fb.email }})</small>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No reviews yet.</p>
+    {% endif %}
+  </main>
+</body>
+</html>
